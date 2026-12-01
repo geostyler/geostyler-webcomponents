@@ -1,13 +1,15 @@
 {
   "name": "geostyler-webcomponents",
   "version": "0.0.1",
-  "description": "Web Component wrapper for the GeoStyler UI.",
+  "description": "Framework-agnostic Web Component wrapper around the GeoStyler React components.",
   "keywords": [
     "geostyler",
     "webcomponents",
     "web",
     "components"
   ],
+  "author": "GeoStyler contributors",
+  "license": "BSD-2-Clause",
   "homepage": "https://github.com/geostyler/geostyler-webcomponents#readme",
   "bugs": {
     "url": "https://github.com/geostyler/geostyler-webcomponents/issues"
@@ -16,14 +18,59 @@
     "type": "git",
     "url": "git+https://github.com/geostyler/geostyler-webcomponents.git"
   },
-  "license": "BSD-2-Clause",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/geostyler-web-component.js"
+  ],
   "type": "module",
-  "main": "index.js",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.lib.json --noEmit",
+    "test": "vitest run"
+  },
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./geostyler-web-component": {
+      "types": "./dist/geostyler-web-component.d.ts",
+      "default": "./dist/geostyler-web-component.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "geostyler-web-component": [
+        "dist/geostyler-web-component.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@r2wc/react-to-web-component": "^2.1.1",
+    "geostyler": "^18.6.0",
+    "geostyler-geojson-parser": "^2.0.0",
+    "lodash": "^4.18.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4"
+    "@commitlint/config-conventional": "^21.2.4",
+    "@types/react": ">=19.x",
+    "@types/react-dom": ">=19.x",
+    "@vitejs/plugin-react": "^6.0.5",
+    "jsdom": "^29.1.1",
+    "vite": "^8.2.1",
+    "vitest": "^5.1.2",
+    "vite-plugin-css-injected-by-js": "^5.0.2",
+    "vite-plugin-dts": "^5.0.3",
+    "vite-plugin-node-polyfills": "^0.28.0"
   }
 }
